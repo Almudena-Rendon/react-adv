@@ -1,4 +1,4 @@
-import { ProductCard as ProductCardHOC } from "./ProductCart";
+import { ProductCard as ProductCardHOC } from "./ProductCard";
 
 import { ProductButtons } from "./ProductButtons";
 import { ProductImage } from "./ProductImage";
