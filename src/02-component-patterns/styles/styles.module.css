@@ -60,3 +60,13 @@
 .buttonAdd:hover {
     background-color: rgba(0, 0, 0, 0.1);
 }
+
+.disabledButton {
+    cursor: not-allowed;
+    background-color: transparent;
+    border-radius: 0px 5px 5px 0px;
+    border: 1px solid grey;
+    color: grey;
+    width: 30px;
+    opacity: 0.6;
+}
