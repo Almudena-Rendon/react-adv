@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useCallback, useContext } from "react";
 import { ProductContext } from "./ProductCard";
 import styles from "../styles/styles.module.css"
 
@@ -9,11 +9,12 @@ export interface ProductButtonsProps {
 
 export const ProductButtons = ({ className, style }: ProductButtonsProps) => {
 
-    //TODO: maxCount
-    const { increaseBy, counter } = useContext(ProductContext);
+    const { increaseBy, counter, maxCount } = useContext(ProductContext);
 
-    //TODO: isMaxCountReached = useCCallback,  [ counter, maxCount ] )
-    //True si el counter es igual al maxCount, false en caso contrario
+    const isMaxReached = useCallback(() => {
+        if (maxCount === undefined) return false;
+        return counter >= maxCount;
+    }, [counter, maxCount]);
 
     return (
         <div 
@@ -22,7 +23,12 @@ export const ProductButtons = ({ className, style }: ProductButtonsProps) => {
         >
             <button onClick={() => increaseBy(-1)} className={styles.buttonMinus}>-</button>
             <div className={styles.countLabel}>{counter}</div>
-            <button onClick={() => increaseBy(+1)} className={ `${styles.disabledButton}` }>+</button>
+            <button 
+                onClick={() => increaseBy(+1)} 
+                className={`${styles.buttonAdd} ${isMaxReached() ? styles.disabledButton : ''}`}
+            >
+                +
+            </button>
         </div>
     )
 }
